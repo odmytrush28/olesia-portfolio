@@ -324,10 +324,16 @@ export function Hero() {
 
       <div className="hero__content container">
         <p className="hero__eyebrow" data-ai="eyebrow">
-          {hero.eyebrow.map((w, i) => (
-            <span key={w}>
-              {i > 0 && <i aria-hidden="true">|</i>}
-              {w}
+          <span className="hero__eyebrow-lead">{hero.eyebrowLead}</span>
+          {[hero.eyebrow.slice(0, 2), hero.eyebrow.slice(2)].map((line, l) => (
+            <span className="hero__roles" key={l}>
+              {line.map((w, i) => (
+                <span key={w}>
+                  {i > 0 && <i aria-hidden="true">|</i>}
+                  {w}
+                  {(l === 0 || i < line.length - 1) && <span className="sr-only">,</span>}
+                </span>
+              ))}
             </span>
           ))}
         </p>

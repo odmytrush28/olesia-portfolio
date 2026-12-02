@@ -1,0 +1,637 @@
+/* ───────── Hobbies page ───────── */
+
+.hobbies-head {
+  padding-bottom: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+}
+
+.hjump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+}
+
+.hjump button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.hjump button span {
+  color: var(--accent-strong);
+}
+
+.hjump button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.hjump button:hover span {
+  color: var(--accent);
+}
+
+.hobbies-page section[tabindex]:focus,
+.hcard:focus {
+  outline: none;
+}
+
+/* AI toolkit, inside the dark AI-video section */
+.aikit {
+  margin-top: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  padding-top: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  border-top: 1px solid var(--dark-line);
+}
+
+.aikit__title {
+  font-size: var(--fs-h3);
+  color: var(--on-dark);
+}
+
+.aikit__list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (min-width: 700px) {
+  .aikit__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .aikit__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.aikit__list li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--dark-line);
+  background: rgb(255 255 255 / 0.03);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.aikit__list li:hover {
+  border-color: rgb(255 63 108 / 0.55);
+  transform: translateY(-3px);
+}
+
+.aikit__list b {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.aikit__list span {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--on-dark);
+}
+
+/* ───────── Travel ───────── */
+
+.tstats {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(1.5rem, 1rem + 3vw, 4rem);
+  margin-bottom: clamp(2rem, 1.4rem + 2vw, 3rem);
+}
+
+.tstats li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.tstats__value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 2.2rem + 2.8vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.tstats li span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.travel__block + .travel__block {
+  margin-top: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+}
+
+.travel__subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 16px;
+  font-family: var(--font-body, inherit);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.travel__subhead span {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.tmap {
+  padding: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.tmap__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tmap__land,
+.tmap__visited {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.tmap--world .tmap__land,
+.tmap--world .tmap__visited {
+  stroke-width: 0.82;
+}
+
+.tmap--us .tmap__land,
+.tmap--us .tmap__visited {
+  stroke-width: 7;
+}
+
+.tmap__land {
+  stroke: #e3dbd5;
+}
+
+.tmap__visited {
+  stroke: var(--accent);
+  transition:
+    stroke 300ms var(--ease-out),
+    opacity 300ms var(--ease-out);
+}
+
+.tmap.has-active .tmap__visited {
+  opacity: 0.32;
+}
+
+.tmap.has-active .tmap__visited.is-active {
+  opacity: 1;
+  stroke: var(--accent-strong);
+}
+
+/* Ring around the selected country — keeps small countries easy to find */
+.tmap__ring {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 0.45;
+}
+
+.tmap__ring--pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tmap-pulse 1.6s var(--ease-out) infinite;
+}
+
+@keyframes tmap-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmap__ring--pulse {
+    display: none;
+  }
+}
+
+/* Country chips */
+.tchips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(1rem, 0.7rem + 1vw, 1.5rem);
+}
+
+.tchips button,
+.tstates button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.tchips small,
+.tstates small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tchips button.is-active,
+.tstates button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Hover only with a real pointer, so it doesn't stick after a tap on phones */
+@media (hover: hover) {
+  .tchips button:hover,
+  .tstates button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
+.tchips button[aria-pressed='true'],
+.tstates button[aria-pressed='true'] {
+  border-color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--accent-strong);
+}
+
+/* U.S. map + list */
+@media (min-width: 1000px) {
+  .tmap--us {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: center;
+  }
+}
+
+.tmap__canvas {
+  position: relative;
+}
+
+.tpin {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+
+.tpin i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  transition: transform 300ms var(--ease-out), background-color 300ms var(--ease-out);
+}
+
+.tpin--park i {
+  background: #2f6f4f;
+}
+
+.tpin--home i {
+  width: 16px;
+  height: 16px;
+  background: var(--accent-strong);
+}
+
+.tpin b {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  translate: -50% 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 250ms var(--ease-out),
+    translate 250ms var(--ease-out);
+}
+
+.tpin:hover,
+.tpin.is-active {
+  z-index: 2;
+}
+
+.tpin:hover i,
+.tpin.is-active i {
+  transform: scale(1.4);
+  background: var(--accent-strong);
+}
+
+.tpin:hover b,
+.tpin.is-active b,
+.tpin--home b {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.tpin--home b {
+  background: var(--accent-strong);
+}
+
+.tmap--us.has-active .tpin--home:not(.is-active) b {
+  opacity: 0;
+}
+
+.tstates {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (min-width: 640px) and (max-width: 999px) {
+  .tstates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .tstates {
+    margin-top: 0;
+    max-height: none;
+  }
+}
+
+.tstates > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tstates .tstates__state {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tstates .tstates__state.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent-strong);
+}
+
+@media (hover: hover) {
+  .tstates .tstates__state:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--accent-strong);
+  }
+}
+
+.tstates__places {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tstates__places button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+
+/* ───────── Everyday cards ───────── */
+
+.hcards {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .hcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.6vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 500ms var(--ease-out),
+    box-shadow 500ms var(--ease-out);
+}
+
+.hcard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hcard__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.hcard__num {
+  position: absolute;
+  top: clamp(1.4rem, 2.6vw, 2.25rem);
+  right: clamp(1.4rem, 2.6vw, 2.25rem);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.hcard h3 {
+  margin-top: 20px;
+  font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.hcard p {
+  margin-top: 10px;
+  max-width: 52ch;
+  color: var(--ink-2);
+}
+
+.hcard--dark {
+  background:
+    radial-gradient(80% 100% at 100% 0%, rgb(255 63 108 / 0.2), transparent 60%),
+    var(--dark);
+  border-color: var(--dark);
+}
+
+.hcard--dark h3 {
+  color: var(--on-dark);
+}
+
+.hcard--dark p {
+  color: var(--on-dark-muted);
+}
+
+.hcard--dark .hcard__icon {
+  background: rgb(255 63 108 / 0.16);
+  color: var(--accent);
+}
+
+.hcard--dark .hcard__num {
+  color: var(--on-dark-muted);
+}
+
+.hcard__links {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hcard__links a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--dark-line);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--on-dark);
+  text-decoration: none;
+  transition:
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+
+.hcard__links a:hover {
+  border-color: rgb(255 63 108 / 0.6);
+  background: rgb(255 63 108 / 0.08);
+}
+
+.hcard__links b {
+  font-weight: 600;
+}
+
+.hcard__links span {
+  grid-column: 1;
+  font-size: 0.875rem;
+  color: var(--on-dark-muted);
+}
+
+.hcard__links svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+}
+
+.hcard__tools {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.hcard__tools li {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.hobbies-cta {
+  margin-top: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcard,
+  .hcard:hover,
+  .aikit__list li:hover {
+    transform: none;
+  }
+  .tpin i,
+  .tpin b,
+  .tmap__visited {
+    transition: none;
+  }
+}

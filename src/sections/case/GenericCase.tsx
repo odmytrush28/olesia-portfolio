@@ -68,8 +68,8 @@ function AiVisual() {
           </li>
         ))}
       </ol>
-      <Link to="/studio" className="btn btn--primary">
-        Watch it in the Creative Studio
+      <Link to="/hobbies" className="btn btn--primary">
+        Watch it on my Hobbies page
         <span className="btn__orb" aria-hidden="true">
           <ArrowIcon />
         </span>

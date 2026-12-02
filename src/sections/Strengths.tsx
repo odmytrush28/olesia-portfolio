@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { about, asset } from '../data/content'
+import { about, asset, type Strength } from '../data/content'
 import { Reveal } from '../components/Reveal'
 import { CountUp } from '../components/CountUp'
 import { PlusIcon } from '../components/Icons'
 import './strengths.css'
-
-type Strength = (typeof about.strengths)[number]
 
 /** Small animated illustration per strength (decorative). */
 function Visual({ id }: { id: Strength['id'] }) {
@@ -42,6 +40,27 @@ function Visual({ id }: { id: Strength['id'] }) {
         {Array.from({ length: 12 }, (_, i) => (
           <span key={i} style={{ ['--i' as string]: i }} />
         ))}
+      </div>
+    )
+  if (id === 'ai')
+    return (
+      <div className="sv sv--prompt" aria-hidden="true">
+        <span className="svp__bar">
+          <i />
+          <i />
+          <i />
+          <em>prompt</em>
+        </span>
+        <span className="svp__line">
+          <b>›</b> Turn this idea into a story, a visual and a deck<span className="svp__caret" />
+        </span>
+        <span className="svp__out">
+          {['Agent', 'Video', 'Images', 'Slides'].map((t, i) => (
+            <span key={t} style={{ ['--i' as string]: i }}>
+              {t}
+            </span>
+          ))}
+        </span>
       </div>
     )
   if (id === 'organization')
@@ -81,10 +100,18 @@ function StrengthCard({ s, i }: { s: Strength; i: number }) {
         </ul>
       </div>
       <Visual id={s.id} />
-      <p className="sfig">
-        <CountUp value={s.figure.value} prefix={s.figure.prefix} suffix={s.figure.suffix} />
-        <span className="sfig__label">{s.figure.label}</span>
-      </p>
+      {s.figure ? (
+        <p className="sfig">
+          <CountUp value={s.figure.value} prefix={s.figure.prefix} suffix={s.figure.suffix} />
+          <span className="sfig__label">{s.figure.label}</span>
+        </p>
+      ) : (
+        <ul className="stags" aria-label="Areas">
+          {s.tags?.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
       <h3 className="scard__title">{s.title}</h3>
       <p className="scard__text">{s.text}</p>
       <button type="button" className="scard__more" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((v) => !v)}>
@@ -108,7 +135,7 @@ export function Strengths() {
       <Reveal className="strengths__head">
         <span className="label">What I bring</span>
         <h2 className="strengths__title">
-          Six strengths, <span>backed by real work.</span>
+          Seven strengths, <span>backed by real work.</span>
         </h2>
       </Reveal>
       <ol className="strengths__grid">

@@ -12,7 +12,7 @@ export function Footer() {
           <span className="footer__name">
             {profile.firstName} <b>{profile.lastName}</b>
           </span>
-          <span className="footer__tag">Business Analyst · AI &amp; Data Solutions · IT Audit &amp; QA</span>
+          <span className="footer__tag">Business Analysis · AI &amp; Data · IT Audit &amp; QA · Cybersecurity</span>
         </div>
         <nav aria-label="Footer">
           <ul className="footer__nav">

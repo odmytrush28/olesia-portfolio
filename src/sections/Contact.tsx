@@ -146,7 +146,7 @@ export function Contact() {
       <div className="container contact__grid">
         <Reveal className="contact__intro">
           <span className="label">
-            [ <b>06</b> ] Contact
+            [ <b>07</b> ] Contact
           </span>
           <h1 id="contact-title" className="contact__title">
             <span>{contact.title[0]}</span>

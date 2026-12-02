@@ -1,5 +1,6 @@
 import { Experience } from '../sections/Experience'
 import { Skills } from '../sections/Skills'
+import { Leadership } from '../sections/Leadership'
 import { Reveal } from '../components/Reveal'
 import { Link } from '../router'
 import { ArrowIcon } from '../components/Icons'
@@ -16,7 +17,7 @@ const SPOTLIGHTS = [
     to: '/projects/medline',
     kicker: 'Case study · i.c.stars',
     title: 'Medline — Operations Problem Navigator',
-    text: 'Product & BA Lead: requirements, ~47,672 incidents analyzed, AI matching logic, MVP and sprint planning.',
+    text: 'Product & BA Lead: requirements, incident data analysis, AI matching logic, MVP and sprint planning.',
   },
   {
     to: '/projects/cycle-soundtrack',
@@ -48,6 +49,7 @@ export function ExperiencePage() {
           </ul>
         </div>
       </section>
+      <Leadership />
       <Skills />
     </div>
   )

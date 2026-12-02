@@ -37,8 +37,10 @@ function MenuPreview({ id }: { id: NavId }) {
           ))}
         </ul>
       )
-    case 'studio':
+    case 'hobbies':
       return <img className="mprev__img" src={asset('videos/spill-05.webp')} alt="" />
+    case 'resume':
+      return <img className="mprev__img mprev__img--paper" src={asset('resume/preview/general.webp')} alt="" />
     case 'contact':
       return (
         <p className="mprev__contact">

@@ -1,6 +1,5 @@
 import { medlineCase as m, projects } from '../../data/content'
 import { Reveal } from '../../components/Reveal'
-import { CountUp } from '../../components/CountUp'
 import { CaseHead, CaseHero, JumpNav, Learned, Pager, Tools } from './CaseParts'
 import { RollingDemo } from './RollingDemo'
 
@@ -116,9 +115,8 @@ export function MedlineCase() {
               title={<>The product & BA side — <span>end to end.</span></>}
               lead="As Product & Business Analyst Lead, my job was to turn an operations problem into something the team could build, test and present."
             />
-            <p className="scale">
-              <CountUp value={m.scale.value} prefix="~" className="scale__value" />
-              <span className="scale__label">{m.scale.label}</span>
+            <p className="scale-note">
+              <span>Context</span> {m.scale.note}
             </p>
           </Reveal>
           <ol className="phases">

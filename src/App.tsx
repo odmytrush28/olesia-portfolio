@@ -13,7 +13,8 @@ const load = {
   kpmg: () => import('./pages/KpmgPage'),
   projects: () => import('./pages/ProjectsPage'),
   project: () => import('./pages/ProjectPage'),
-  studio: () => import('./pages/StudioPage'),
+  hobbies: () => import('./pages/HobbiesPage'),
+  resume: () => import('./pages/ResumePage'),
   contact: () => import('./pages/ContactPage'),
 }
 const AboutPage = lazy(() => load.about().then((m) => ({ default: m.AboutPage })))
@@ -21,16 +22,18 @@ const ExperiencePage = lazy(() => load.experience().then((m) => ({ default: m.Ex
 const KpmgPage = lazy(() => load.kpmg().then((m) => ({ default: m.KpmgPage })))
 const ProjectsPage = lazy(() => load.projects().then((m) => ({ default: m.ProjectsPage })))
 const ProjectPage = lazy(() => load.project().then((m) => ({ default: m.ProjectPage })))
-const StudioPage = lazy(() => load.studio().then((m) => ({ default: m.StudioPage })))
+const HobbiesPage = lazy(() => load.hobbies().then((m) => ({ default: m.HobbiesPage })))
+const ResumePage = lazy(() => load.resume().then((m) => ({ default: m.ResumePage })))
 const ContactPage = lazy(() => load.contact().then((m) => ({ default: m.ContactPage })))
 
 const TITLES: Record<string, string> = {
-  '/': 'Olesia Dmytrush — Business Analyst · AI & Data Solutions · IT Audit & QA',
+  '/': 'Olesia Dmytrush — Business Analysis · AI & Data · IT Audit & QA · Cybersecurity',
   '/about': 'About — Olesia Dmytrush',
   '/experience': 'Experience — Olesia Dmytrush',
   '/experience/kpmg': 'KPMG IT Audit & Assurance — Olesia Dmytrush',
   '/projects': 'Projects — Olesia Dmytrush',
-  '/studio': 'Creative Studio — Olesia Dmytrush',
+  '/hobbies': 'My hobbies — Olesia Dmytrush',
+  '/resume': 'Résumé — Olesia Dmytrush',
   '/contact': 'Contact — Olesia Dmytrush',
 }
 
@@ -119,7 +122,8 @@ export function App() {
   else if (parts[0] === 'experience') page = <ExperiencePage />
   else if (parts[0] === 'projects' && parts[1]) page = <ProjectPage id={parts[1]} />
   else if (parts[0] === 'projects') page = <ProjectsPage />
-  else if (parts[0] === 'studio') page = <StudioPage />
+  else if (parts[0] === 'hobbies') page = <HobbiesPage />
+  else if (parts[0] === 'resume') page = <ResumePage />
   else if (parts[0] === 'contact') page = <ContactPage />
   else page = <NotFoundPage />
 
@@ -128,7 +132,7 @@ export function App() {
       <a className="skip-link" href="#main" onClick={skip}>
         Skip to content
       </a>
-      <Nav path={path} onDark={parts[0] === 'studio' || parts[0] === 'contact'} />
+      <Nav path={path} onDark={parts[0] === 'contact'} />
       <main id="main" tabIndex={-1} key={path}>
         <Suspense fallback={<div className="page-loading" aria-busy="true" />}>{page}</Suspense>
       </main>

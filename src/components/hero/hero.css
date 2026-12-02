@@ -233,7 +233,8 @@
 /* ── Copy ── */
 .hero__content {
   position: relative;
-  padding-top: clamp(1.5rem, 9vh, 7rem);
+  /* room for the three-line role list without pushing the buttons into the hint */
+  padding-top: clamp(1.25rem, 6vh, 5rem);
   pointer-events: none;
 }
 
@@ -269,12 +270,12 @@
   max-width: none;
 }
 
+/* "Open to roles in" + two lines of roles: A | B / C | D */
 .hero__eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35em 0.9em;
-  margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
+  display: grid;
+  justify-items: start;
+  gap: 0.55em;
+  margin-bottom: clamp(0.9rem, 2vh, 1.5rem);
   font-family: var(--font-mono);
   font-size: clamp(0.6875rem, 0.6rem + 0.22vw, 0.8125rem);
   font-weight: 600;
@@ -283,12 +284,28 @@
   color: var(--ink);
 }
 
-.hero__eyebrow::before {
+.hero__eyebrow-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: 0.86em;
+  color: var(--accent-strong);
+}
+
+.hero__eyebrow-lead::before {
   content: '';
   width: 32px;
   height: 1px;
   background: var(--accent);
-  margin-right: 0.2em;
+}
+
+.hero__roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.9em;
+  padding-left: calc(32px + 0.9em);
+  white-space: nowrap;
 }
 
 .hero__eyebrow i {
@@ -299,7 +316,7 @@
 
 .hero__title {
   display: grid;
-  font-size: min(clamp(2.6rem, 0.6rem + 4.3vw, 5rem), 8.6vh);
+  font-size: min(clamp(2.6rem, 0.6rem + 4.3vw, 5rem), 8vh);
   line-height: 0.94;
   letter-spacing: -0.04em;
   text-transform: uppercase;
@@ -513,10 +530,10 @@
   color: var(--faint);
 }
 
-/* ── Short desktop viewports (e.g. 1280×720) ── */
-@media (min-width: 900px) and (max-height: 820px) {
+/* ── Short desktop viewports (e.g. 1280×720, 1536×864) ── */
+@media (min-width: 900px) and (max-height: 880px) {
   .hero__content {
-    padding-top: clamp(0.75rem, 4vh, 2.5rem);
+    padding-top: clamp(0.75rem, 3vh, 2rem);
   }
   .hero__intro {
     font-size: 1rem;
@@ -527,6 +544,14 @@
   }
   .btn {
     --btn-h: 52px;
+  }
+  /* the role list is three short lines — tighten it and the headline a little */
+  .hero__eyebrow {
+    gap: 0.35em;
+    margin-bottom: 0.7rem;
+  }
+  .hero__title {
+    font-size: min(clamp(2.6rem, 0.6rem + 4.3vw, 5rem), 7.6vh);
   }
 }
 
@@ -658,10 +683,6 @@
   .hero__eyebrow {
     font-size: 10px;
     letter-spacing: 0.12em;
-    gap: 0 0.6em;
-  }
-  .hero__eyebrow::before {
-    display: none;
   }
   .hero__eyebrow i {
     margin-right: 0.6em;
@@ -688,15 +709,19 @@
   }
 }
 
-/* Keep the role line on one row on phones */
+/* Phones: compact role lines, no leading rule */
 @media (max-width: 480px) {
   .hero__eyebrow {
     font-size: 0.625rem;
     letter-spacing: 0.07em;
-    gap: 0.3em 0.6em;
+    gap: 0.45em;
   }
-  .hero__eyebrow::before {
+  .hero__eyebrow-lead::before {
     display: none;
+  }
+  .hero__roles {
+    padding-left: 0;
+    gap: 0.3em 0.6em;
   }
   .hero__eyebrow i {
     margin-right: 0.6em;

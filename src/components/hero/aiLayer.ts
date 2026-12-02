@@ -58,7 +58,7 @@ function drawGlyphs(
   while ((node = walker.nextNode())) {
     const text = node as Text
     const parent = text.parentElement
-    if (!parent) continue
+    if (!parent || parent.closest('.sr-only')) continue
     const cs = getComputedStyle(parent)
     if (cs.display === 'none' || cs.visibility === 'hidden') continue
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`

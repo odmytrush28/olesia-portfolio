@@ -24,7 +24,9 @@ const LEGACY: Record<string, string> = {
   skills: '/experience/skills',
   experience: '/experience',
   projects: '/projects',
-  studio: '/studio',
+  studio: '/hobbies',
+  hobbies: '/hobbies',
+  resume: '/resume',
   contact: '/contact',
 }
 
@@ -32,6 +34,8 @@ export function parseHash(hash: string): Route {
   let raw = decodeURIComponent(hash.replace(/^#/, ''))
   if (!raw.startsWith('/')) raw = LEGACY[raw] ?? (raw ? `/${raw}` : '/')
   const parts = raw.split('/').filter(Boolean)
+  // The old "Studio" page is now "My hobbies".
+  if (parts[0] === 'studio') parts.splice(0, parts.length, 'hobbies')
   return { path: `/${parts.join('/')}`, parts }
 }
 

@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
 import { Hero } from '../components/hero/Hero'
-import { asset, experience, focusAreas, projects, resumes } from '../data/content'
+import { experience, focusAreas, projects } from '../data/content'
 import { Reveal } from '../components/Reveal'
 import { SectionHead } from '../components/SectionHead'
 import { ProjectCard } from '../sections/Projects'
@@ -7,7 +8,13 @@ import { Link } from '../router'
 import { ArrowIcon, DownloadIcon } from '../components/Icons'
 import '../sections/home.css'
 
-const ICONS: Record<string, string> = { ba: '◇', ai: '✦', audit: '✓', lead: '♪' }
+const Shield = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+)
+const ICONS: Record<string, ReactNode> = { ba: '✦', audit: '✓', cyber: <Shield />, lead: '♪' }
 
 export function HomePage() {
   const featured = ['medline', 'cybersecurity-challenge', 'cycle-soundtrack'].map((id) => projects.find((p) => p.id === id)!)
@@ -92,16 +99,16 @@ export function HomePage() {
               <h2>
                 Let’s create <span>something meaningful.</span>
               </h2>
-              <p>Open to roles in business analysis, IT risk & GRC, and QA — nationwide, and open to relocation.</p>
+              <p>Open to roles in business analysis, AI & data solutions, IT audit & QA, and cybersecurity — nationwide, and open to relocation.</p>
             </div>
             <div className="cta-band__actions">
               <Link to="/contact" className="btn btn--accent">
                 Contact me
                 <ArrowIcon />
               </Link>
-              <a href={asset(resumes[0].file)} download className="btn btn--ghost">
-                <DownloadIcon size={16} /> Résumé (PDF)
-              </a>
+              <Link to="/resume" className="btn btn--ghost">
+                <DownloadIcon size={16} /> Résumé
+              </Link>
             </div>
           </Reveal>
         </div>

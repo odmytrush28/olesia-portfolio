@@ -70,19 +70,29 @@ function CyberCover() {
 function SoundtrackCover() {
   return (
     <div className="cover cover--sound" aria-hidden="true">
-      <img src={asset('images/techbash/techbash-500-560.webp')} alt="" loading="lazy" decoding="async" />
-      <div className="sc__eq">
-        {Array.from({ length: 18 }, (_, i) => (
-          <span key={i} style={{ ['--i' as string]: i }} />
-        ))}
-      </div>
-      <span className="sc__score">
-        <b>100%</b> Gift Scorecard
+      <img
+        src={asset('images/cycle60-group.webp')}
+        srcSet={`${asset('images/cycle60-group-720.webp')} 720w, ${asset('images/cycle60-group.webp')} 1280w`}
+        sizes="(max-width: 899px) 100vw, 50vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <span className="sc__kicker">
+        <span className="sc__bars">
+          {[0, 1, 2, 3].map((i) => (
+            <i key={i} style={{ ['--i' as string]: i }} />
+          ))}
+        </span>
+        Chicago Cycle 60
       </span>
       <span className="sc__title">
         Cycle
         <br />
         Soundtrack
+      </span>
+      <span className="sc__score">
+        <b>100%</b> Gift Scorecard
       </span>
     </div>
   )

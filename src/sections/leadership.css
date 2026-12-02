@@ -1,0 +1,204 @@
+.lead-list {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  counter-reset: lead;
+}
+
+@media (min-width: 900px) {
+  .lead-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.6vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    transform 500ms var(--ease-out),
+    box-shadow 500ms var(--ease-out);
+}
+
+.lcard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* The High Tea card is the newest story — give it the dark treatment */
+.lcard--high-tea {
+  background:
+    radial-gradient(80% 100% at 100% 0%, rgb(255 63 108 / 0.2), transparent 60%),
+    var(--dark);
+  border-color: var(--dark);
+  color: var(--on-dark-muted);
+}
+
+.lcard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lcard__num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-strong);
+}
+
+.lcard--high-tea .lcard__num {
+  color: var(--accent);
+}
+
+.lcard__when {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.lcard--high-tea .lcard__when {
+  border-color: var(--dark-line);
+  color: var(--on-dark);
+}
+
+.lcard__title {
+  margin-top: 18px;
+  font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.lcard--high-tea .lcard__title {
+  color: var(--on-dark);
+}
+
+.lcard__org {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.lcard--high-tea .lcard__org {
+  color: var(--accent);
+}
+
+.lcard__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.lcard__tags li {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent-strong);
+}
+
+.lcard--high-tea .lcard__tags li {
+  background: rgb(255 63 108 / 0.16);
+  color: #ffd3dd;
+}
+
+.lcard__text {
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+.lcard--high-tea .lcard__text {
+  color: var(--on-dark);
+}
+
+.lcard__bullets {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lcard__bullets li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.lcard__bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.lcard__skills {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.lcard__skills b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lcard__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lcard__link svg {
+  color: var(--accent-strong);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.lcard__link:hover svg {
+  transform: translateX(3px);
+}
+
+.lcard__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcard,
+  .lcard:hover {
+    transform: none;
+  }
+}

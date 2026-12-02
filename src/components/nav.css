@@ -242,7 +242,8 @@ a.brand:hover .brand__line {
   display: none;
 }
 
-@media (min-width: 1180px) {
+/* Six page links + CTA + menu need ~1260px; below that the "current page" pill stands in */
+@media (min-width: 1260px) {
   .nav__links {
     display: block;
   }
@@ -608,6 +609,10 @@ a.brand:hover .brand__line {
   margin: 12px 0 4px 58px;
 }
 
+.mnav__resumes[hidden] {
+  display: none;
+}
+
 .mnav__resumes.is-open {
   animation: pop 260ms var(--ease-out);
 }
@@ -963,4 +968,10 @@ a.brand:hover .brand__line {
 
 .nav--on-dark:not(.is-scrolled) .nav__menu-icon {
   background: var(--accent);
+}
+
+.mprev__img--paper {
+  object-fit: cover;
+  object-position: center top;
+  background: #fff;
 }

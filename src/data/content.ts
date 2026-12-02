@@ -31,26 +31,35 @@ export const resumes = [
     label: 'General',
     focus: 'IT Audit & Assurance · Business Analysis · QA & Operations',
     file: 'resume/Olesia_Dmytrush_Resume_General.pdf',
+    bestFor: 'A full picture of my background — when the role mixes analysis, audit and operations.',
   },
   {
     id: 'grc',
     label: 'IT Risk & GRC',
     focus: 'IT Audit · Technology Risk · GRC',
     file: 'resume/Olesia_Dmytrush_Resume_IT_Risk_GRC.pdf',
+    bestFor: 'IT audit, technology risk, GRC and security-adjacent roles.',
   },
   {
     id: 'ba',
     label: 'Business Analyst',
     focus: 'Business Analysis · Product Analysis',
     file: 'resume/Olesia_Dmytrush_Resume_Business_Analyst.pdf',
+    bestFor: 'Business, product and data analyst roles — leads with the Medline project.',
   },
   {
     id: 'qa',
     label: 'QA Analyst',
     focus: 'QA Analysis · Manual Software Testing',
     file: 'resume/Olesia_Dmytrush_Resume_QA_Analyst.pdf',
+    bestFor: 'QA and software testing roles — test cases, defects and evidence.',
   },
 ]
+
+export const resumePage = {
+  title: ['Four versions,', '*one for each kind of role.*'],
+  lead: 'Each résumé is a two-page PDF. Open it in your browser or download the one that fits the role.',
+}
 
 /** The site's pages (hash routes — they work on GitHub Pages and with the browser's Back button). */
 export const nav = [
@@ -58,12 +67,16 @@ export const nav = [
   { id: 'about', to: '/about', label: 'About', menuLabel: 'About me', sub: 'Ukraine → Poland → USA. My story, strengths and journey.' },
   { id: 'experience', to: '/experience', label: 'Experience', menuLabel: 'Experience', sub: 'KPMG IT audit, i.c.stars, real estate, banking — and my skills.' },
   { id: 'projects', to: '/projects', label: 'Projects', menuLabel: 'Projects', sub: 'Medline, Cybersecurity Challenge, Cycle Soundtrack, QA.' },
-  { id: 'studio', to: '/studio', label: 'Studio', menuLabel: 'Creative studio', sub: 'AI video & creative experiments.' },
+  { id: 'hobbies', to: '/hobbies', label: 'Hobbies', menuLabel: 'My hobbies', sub: 'AI video, travel, books, an active life and events.' },
+  { id: 'resume', to: '/resume', label: 'Résumé', menuLabel: 'Résumé', sub: 'Four versions to view or download as PDF.' },
   { id: 'contact', to: '/contact', label: 'Contact', menuLabel: 'Contact me', sub: 'Let’s create something meaningful.' },
 ] as const
 
 export const hero = {
-  eyebrow: ['Business Analyst', 'AI & Data Solutions', 'IT Audit & QA'],
+  /** Shown above the role list in the hero. */
+  eyebrowLead: 'Open to roles in',
+  /** Two lines of two — the hero shows them as "A | B" over "C | D". */
+  eyebrow: ['Business Analysis', 'AI & Data Solutions', 'IT Audit & QA', 'Cybersecurity'],
   headline: ['I turn', 'curiosity', 'into real-world', 'solutions'],
   intro:
     'Analytical mind. Creative spirit. Always learning. I combine experience in IT audit, business operations, and creative problem-solving with growing technical skills to understand challenges and develop meaningful solutions.',
@@ -79,16 +92,9 @@ export const hero = {
 export const focusAreas = [
   {
     id: 'ba',
-    title: 'Business Analysis',
-    text: 'Requirements, user stories with acceptance criteria, personas, workflows and MVP priorities — turning an operations problem into something a team can build.',
+    title: 'Business Analysis & AI',
+    text: 'Requirements, user stories, personas and workflows — and the AI matching logic behind them: 3 similar incidents in a rolling 24 hours become one Problem Record.',
     proof: 'Product & BA Lead · Medline',
-    to: '/projects/medline',
-  },
-  {
-    id: 'ai',
-    title: 'AI & Data Solutions',
-    text: 'Analyzing ~47,672 incidents and defining AI matching logic: 3 similar incidents in a rolling 24 hours become one Problem Record.',
-    proof: 'Incident data · AI logic',
     to: '/projects/medline',
   },
   {
@@ -99,21 +105,39 @@ export const focusAreas = [
     to: '/experience/kpmg',
   },
   {
+    id: 'cyber',
+    title: 'Cybersecurity',
+    text: 'Building an interactive game that helps people recognize common digital threats — grounded in years of assessing technology risk and IT controls.',
+    proof: 'Cybersecurity Challenge · Tech Expo',
+    to: '/projects/cybersecurity-challenge',
+  },
+  {
     id: 'lead',
     title: 'Leadership',
-    text: 'Leading analysis on a product team, and co-creating our cycle’s Gift — a video and event that scored 100% and reached TechBash.',
-    proof: 'Medline team · Cycle Soundtrack',
-    to: '/projects/cycle-soundtrack',
+    text: 'Leading analysis on a product team, co-creating our cycle’s Gift (100% score, shown at TechBash) and hosting an i.c.stars High Tea with a guest speaker.',
+    proof: 'Medline · Gift · High Tea',
+    to: '/experience/leadership',
   },
 ]
 
 /* ───────────────────────── ABOUT ───────────────────────── */
 
+export type Strength = {
+  id: string
+  title: string
+  text: string
+  evidence: string[]
+  /** A counted figure — or null to show `tags` instead. */
+  figure: { prefix: string; value: number; suffix: string; label: string } | null
+  tags?: string[]
+  details: string[]
+}
+
 export const about = {
   title: ['My journey was never', 'a straight line.'],
   subtitle: 'It was a series of choices to keep growing.',
   paragraphs: [
-    'I grew up in Ukraine. At 16–17 I moved to Poland on my own to go to university. I studied in Polish while holding down a job, worked toward a tuition-free place, and received an academic scholarship along the way. One degree became four: a bachelor’s and three master’s degrees in economics, marketing, and finance & accounting.',
+    'I grew up in Ukraine. At 16 I moved to Poland on my own to go to university. I studied in Polish while holding down a job, worked toward a tuition-free place, and received an academic scholarship along the way. One degree became four: a bachelor’s and three master’s degrees in economics, marketing, and finance & accounting.',
     'That habit of learning by doing followed me into work. At KPMG in Poland I spent nearly three years in IT audit & assurance — analyzing IT-supported processes, testing IT and business controls, reviewing evidence, and documenting findings for senior review.',
     'At 26 I moved to the United States and started again: supporting documentation and coordination for 100+ real estate transactions and creating marketing for the agents I worked with. Today, at i.c.stars Chicago, I’m the Product & Business Analyst Lead on a client project for Medline and I’m building the technical side of my toolkit. With my cycle-mate Jordan Stephens I created “Cycle Soundtrack”, our cycle’s Gift, and I’m developing a cybersecurity awareness game for Tech Expo.',
   ],
@@ -123,7 +147,7 @@ export const about = {
     { value: '3', label: 'Countries', detail: 'Ukraine → Poland → USA' },
     { value: '~3', label: 'Years at KPMG', detail: 'IT Audit & Assurance' },
   ],
-  strengths: [
+  strengths: <Strength[]>[
     {
       id: 'analysis',
       title: 'Structured analysis',
@@ -141,9 +165,9 @@ export const about = {
       title: 'From data to requirements',
       text: 'Finding the pattern in a large dataset and turning it into rules, stories and priorities a team can build.',
       evidence: ['Medline client project', 'i.c.stars'],
-      figure: { prefix: '~', value: 47672, suffix: '', label: 'incidents in the dataset I analyzed' },
+      figure: { prefix: '', value: 3, suffix: '', label: 'similar incidents in 24 hours → one Problem Record' },
       details: [
-        'Analyzed a dataset of about 47,672 incident tickets to understand how recurring problems show up.',
+        'Analyzed a large incident dataset to understand how recurring problems show up.',
         'Helped define the AI matching logic: 3 similar incidents within a rolling 24 hours create a Problem Record.',
         'Wrote user stories and acceptance criteria, and helped prioritize the MVP and plan sprints.',
       ],
@@ -196,6 +220,20 @@ export const about = {
         'Wrote the story and concept for a five-scene AI short film generated with Google Flow (Veo).',
       ],
     },
+    {
+      id: 'ai',
+      title: 'Fluent with AI',
+      text: 'AI is a real working tool for me: an AI agent I built, well-structured prompts, and AI-generated video, images and presentations.',
+      evidence: ['Personal projects', 'i.c.stars', 'Google Flow (Veo)'],
+      figure: null,
+      tags: ['AI agent', 'Prompts', 'Video', 'Images', 'Presentations'],
+      details: [
+        'Built my own AI agent.',
+        'Write clear, structured prompts — and refine them until the output is right.',
+        'Generate video and images with AI, including a five-scene AI short film (my story & concept, Google Flow / Veo).',
+        'Create presentations with AI — from creative, visual slides to professional, business-ready decks.',
+      ],
+    },
   ],
   learning: {
     title: 'Continuous learning',
@@ -234,7 +272,7 @@ export const experience: Role[] = [
       'Technology and leadership program where I’m building my technical foundation — and leading product & business analysis on our team’s client project for Medline.',
     bullets: [
       'Lead product & business analysis for the Medline Operations Problem Navigator: requirements gathering, stakeholder feedback, user stories with acceptance criteria, personas, workflow diagrams and wireframes.',
-      'Analyzed a dataset of about 47,672 incidents and helped define the AI matching logic — 3 similar incidents within a rolling 24 hours create a Problem Record.',
+      'Analyzed incident data (about 47,672 tickets) and helped define the AI matching logic — 3 similar incidents within a rolling 24 hours create a Problem Record.',
       'Prioritized features for the MVP, took part in sprint planning and worked closely with the development team.',
       'Prepare QA artifacts — test cases and defect tracking — and stakeholder presentations.',
       'Co-created “Cycle Soundtrack”, our cycle’s Gift (Leadership in Action), which scored 100% on the Gift Scorecard.',
@@ -294,6 +332,66 @@ export const experience: Role[] = [
       'Provided customer and operational support while following bank procedures.',
     ],
     tags: ['Customer service', 'Financial products', 'Procedures', 'Problem-solving'],
+  },
+]
+
+/* ─────────────────── LEADERSHIP & GROWTH ─────────────────── */
+
+export type LeadershipItem = {
+  id: string
+  title: string
+  org: string
+  when: string
+  tags: string[]
+  text: string
+  bullets?: string[]
+  keySkills?: string[]
+  to?: string
+  linkLabel?: string
+}
+
+export const leadership: LeadershipItem[] = [
+  {
+    id: 'medline-lead',
+    title: 'Product & Business Analyst Lead',
+    org: 'i.c.stars Chicago · Medline client project',
+    when: 'Aug – Dec 2026',
+    tags: ['Team leadership', 'Prioritization', 'Stakeholders'],
+    text: 'Led product & business analysis for our team: meetings, priorities, task assignments and deliverables — from requirements to stakeholder presentations.',
+    to: '/projects/medline',
+    linkLabel: 'Medline case study',
+  },
+  {
+    id: 'gift',
+    title: 'Cycle Soundtrack — our cycle’s Gift',
+    org: 'i.c.stars Chicago · Cycle 60',
+    when: 'Nov 2026',
+    tags: ['Leadership in Action', 'Storytelling', 'Community'],
+    text: 'Co-created with Jordan Stephens a video and an event about our 14-week journey. It scored 100% on the Gift Scorecard and was shown at TechBash.',
+    to: '/projects/cycle-soundtrack',
+    linkLabel: 'Cycle Soundtrack',
+  },
+  {
+    id: 'high-tea',
+    title: 'High Tea Host',
+    org: 'i.c.stars Chicago',
+    when: '2026',
+    tags: ['Leadership', 'Public Speaking', 'Professional Networking'],
+    text: 'Served as a host for an i.c.stars High Tea session featuring guest speaker Joshua J. Washington.',
+    bullets: [
+      'Led the session by welcoming the guest, introducing participants, facilitating the conversation, and encouraging meaningful discussion.',
+      'This experience strengthened my confidence in public speaking, professional communication, active listening, and creating an engaging environment for others.',
+    ],
+    keySkills: ['Event Hosting', 'Facilitation', 'Communication', 'Leadership', 'Relationship Building'],
+  },
+  {
+    id: 'academic',
+    title: 'Academic Ambition & Personal Growth',
+    org: 'University Studies · Poland',
+    when: '2015 – 2022',
+    tags: ['Adaptability', 'Independence', 'Continuous learning'],
+    text: 'Pursued higher education across economics, marketing, and finance, developing an interdisciplinary understanding of business. Studying in an international environment strengthened my adaptability, independence, and commitment to continuous learning.',
+    bullets: ['Moved to Poland on my own at 16 and studied in Polish.', 'Earned a bachelor’s and three master’s degrees, with an academic scholarship along the way.'],
   },
 ]
 
@@ -406,7 +504,7 @@ export const projects: Project[] = [
     context: 'i.c.stars Chicago · client project',
     role: 'Product & Business Analyst Lead',
     tools: ['Requirements', 'User stories', 'Acceptance criteria', 'Personas', 'Workflow diagrams', 'Wireframes', 'Data analysis', 'Sprint planning', 'Test cases', 'Jira', 'Figma'],
-    highlight: { value: '~47,672', label: 'incidents analyzed' },
+    highlight: { value: '3 → 1', label: 'similar incidents → one Problem Record' },
     featured: true,
     learned:
       'Translating an operations problem into requirements a development team can build — and a client can recognize as their own.',
@@ -511,7 +609,7 @@ export const medlineCase = {
     { title: 'Resolution tracking', text: 'Progress is tracked until the cause is fixed.' },
     { title: 'Recurring monitoring', text: 'If it comes back, the pattern is caught again.' },
   ],
-  scale: { value: 47672, label: 'incidents in the dataset I analyzed (approximately)' },
+  scale: { note: 'The dataset I analyzed held about 47,672 incident tickets from different locations and systems.' },
   work: [
     { phase: 'Discover', items: ['Requirements gathering & stakeholder feedback', 'Personas', 'Incident data analysis'] },
     { phase: 'Define', items: ['User stories & acceptance criteria', 'Workflow diagrams', 'Wireframes', 'Defining the AI matching logic'] },
@@ -723,6 +821,116 @@ export const aiVideo = {
   next: 'Design work, reels and new AI experiments will be added here.',
 }
 
+/* ───────────────────────── HOBBIES ─────────────────────────
+ * The page that used to be "Studio". Travel places come from Olesia's list
+ * (Nov 23, 2026); the maps are generated in src/data/travelMap.ts.
+ */
+export const hobbies = {
+  title: ['What keeps me', '*curious.*'],
+  lead: 'I’m creative, I like to stay active, and I’m always planning the next trip. Here’s what fills my time outside work.',
+  index: [
+    { id: 'ai-video', label: 'AI video' },
+    { id: 'travel', label: 'Travel' },
+    { id: 'reading', label: 'Reading' },
+    { id: 'active', label: 'Active lifestyle' },
+    { id: 'events', label: 'Organizing events' },
+    { id: 'creative', label: 'Creativity' },
+  ],
+  aiToolkit: {
+    title: 'How I work with AI',
+    items: [
+      { name: 'AI agent', text: 'I built my own AI agent.' },
+      { name: 'Prompts', text: 'Clear, structured prompts — refined until the output is right.' },
+      { name: 'Video', text: 'AI video, like the five-scene film above.' },
+      { name: 'Images', text: 'AI-generated images and visuals.' },
+      { name: 'Presentations', text: 'Creative slides and professional, business-ready decks.' },
+    ],
+  },
+  travel: {
+    title: ['I love', '*to travel.*'],
+    lead: 'Every trip teaches me something — about people, places and myself. These are the places I’ve been so far.',
+    stats: [
+      { value: 14, label: 'countries' },
+      { value: 11, label: 'U.S. states' },
+      { value: 5, label: 'national parks' },
+    ],
+    /** ISO numeric country codes (used by the map). */
+    countries: [
+      { code: '804', name: 'Ukraine', note: 'where I grew up' },
+      { code: '616', name: 'Poland', note: 'where I studied & worked' },
+      { code: '840', name: 'United States', note: 'home now' },
+      { code: '203', name: 'Czech Republic' },
+      { code: '276', name: 'Germany' },
+      { code: '040', name: 'Austria' },
+      { code: '348', name: 'Hungary', note: 'Budapest' },
+      { code: '380', name: 'Italy', note: 'Rome' },
+      { code: '724', name: 'Spain' },
+      { code: '300', name: 'Greece' },
+      { code: '100', name: 'Bulgaria' },
+      { code: '826', name: 'United Kingdom' },
+      { code: '792', name: 'Turkey' },
+      { code: '788', name: 'Tunisia', note: 'Tunis' },
+    ],
+    /** U.S. states (FIPS codes) and the places in them; `pin` keys match travelMap.pins. */
+    states: [
+      { code: '17', name: 'Illinois', places: [{ name: 'Palatine — home', pin: 'palatine' }] },
+      { code: '55', name: 'Wisconsin', places: [] },
+      { code: '39', name: 'Ohio', places: [] },
+      { code: '36', name: 'New York', places: [{ name: 'New York', pin: 'nyc' }, { name: 'Niagara Falls', pin: 'niagara' }] },
+      { code: '12', name: 'Florida', places: [] },
+      {
+        code: '06',
+        name: 'California',
+        places: [
+          { name: 'Los Angeles', pin: 'la' },
+          { name: 'San Francisco', pin: 'sf' },
+          { name: 'Yosemite', pin: 'yosemite', park: true },
+          { name: 'Death Valley', pin: 'deathvalley', park: true },
+        ],
+      },
+      { code: '32', name: 'Nevada', places: [{ name: 'Las Vegas', pin: 'vegas' }] },
+      { code: '04', name: 'Arizona', places: [{ name: 'Grand Canyon', pin: 'grandcanyon', park: true }, { name: 'Horseshoe Bend', pin: 'horseshoe' }] },
+      { code: '56', name: 'Wyoming', places: [{ name: 'Yellowstone', pin: 'yellowstone', park: true }] },
+      {
+        code: '53',
+        name: 'Washington',
+        places: [
+          { name: 'Seattle', pin: 'seattle' },
+          { name: 'Mount Rainier', pin: 'rainier', park: true },
+          { name: 'La Push', pin: 'lapush' },
+          { name: 'Forks', pin: 'forks' },
+        ],
+      },
+      { code: '41', name: 'Oregon', places: [{ name: 'Portland', pin: 'portland' }] },
+    ] as { code: string; name: string; places: { name: string; pin: string; park?: boolean }[] }[],
+  },
+  cards: [
+    {
+      id: 'reading',
+      title: 'Reading',
+      text: 'I love reading books — they help me slow down, learn something new and see things from another point of view.',
+    },
+    {
+      id: 'active',
+      title: 'Active lifestyle',
+      text: 'I like an active lifestyle — staying on the move, outdoors and on the road, from Chicago to Yosemite and Mount Rainier.',
+    },
+  ],
+  events: {
+    title: 'Organizing events',
+    text: 'I like bringing people together — planning the details so everyone else can simply enjoy the moment.',
+    examples: [
+      { title: 'Cycle Soundtrack', text: 'Co-created our cycle’s Gift: a video and an event for Chicago Cycle 60.', to: '/projects/cycle-soundtrack' },
+      { title: 'i.c.stars High Tea', text: 'Hosted a High Tea session with guest speaker Joshua J. Washington.', to: '/experience/leadership' },
+    ],
+  },
+  creative: {
+    title: 'I’m creative',
+    text: 'Marketing materials, social content and presentations in Canva and CapCut, AI video and images, and slides that look as good as they read.',
+    tools: ['Canva', 'CapCut', 'Google Flow (Veo)', 'AI images', 'Presentations'],
+  },
+}
+
 /* ───────────────────── INNOVATION LAB ───────────────────── */
 
 export const innovation = [
@@ -754,12 +962,14 @@ export const innovation = [
 
 /* ───────────────────────── SKILLS ───────────────────────── */
 
-export type EvidenceId = 'kpmg' | 'icstars' | 'gift' | 'realestate' | 'bank' | 'qa' | 'edu'
+export type EvidenceId = 'kpmg' | 'icstars' | 'gift' | 'hightea' | 'ai' | 'realestate' | 'bank' | 'qa' | 'edu'
 
 export const evidenceSources: { id: EvidenceId; label: string; sub: string }[] = [
   { id: 'kpmg', label: 'KPMG Poland', sub: 'IT Audit & Assurance' },
   { id: 'icstars', label: 'i.c.stars Chicago', sub: 'Medline client project' },
   { id: 'gift', label: 'i.c.stars Gift', sub: 'Cycle Soundtrack' },
+  { id: 'hightea', label: 'i.c.stars High Tea', sub: 'Host' },
+  { id: 'ai', label: 'AI work', sub: 'Agent · film · visuals' },
   { id: 'realestate', label: 'Keller Williams / HomeSmart', sub: 'Operations & marketing' },
   { id: 'bank', label: 'Getin Noble Bank', sub: 'Customer service' },
   { id: 'qa', label: 'QC/QA course', sub: 'TOMMY Online University' },
@@ -803,6 +1013,10 @@ export const skillAreas: SkillArea[] = [
       { name: 'AI Matching Logic', level: 'Applied', evidence: ['icstars'] },
       { name: 'Data Analysis in Excel', level: 'Professional', evidence: ['kpmg', 'realestate', 'edu'] },
       { name: 'KPMG Clara', level: 'Professional', evidence: ['kpmg'] },
+      { name: 'Prompt Writing', level: 'Applied', evidence: ['ai', 'icstars'] },
+      { name: 'AI Agent Building', level: 'Applied', evidence: ['ai'] },
+      { name: 'AI Video & Image Generation', level: 'Applied', evidence: ['ai'] },
+      { name: 'AI-assisted Presentations', level: 'Applied', evidence: ['ai'] },
     ],
   },
   {
@@ -816,6 +1030,9 @@ export const skillAreas: SkillArea[] = [
       { name: 'Project Coordination', level: 'Professional', evidence: ['realestate', 'icstars'] },
       { name: 'Documentation', level: 'Professional', evidence: ['kpmg', 'realestate', 'icstars'] },
       { name: 'Customer Service', level: 'Professional', evidence: ['bank', 'realestate'] },
+      { name: 'Public Speaking', level: 'Applied', evidence: ['hightea', 'gift'] },
+      { name: 'Event Hosting & Facilitation', level: 'Applied', evidence: ['hightea', 'gift'] },
+      { name: 'Relationship Building', level: 'Applied', evidence: ['hightea', 'realestate'] },
     ],
   },
   {
@@ -826,6 +1043,7 @@ export const skillAreas: SkillArea[] = [
       { name: 'Creative Marketing', level: 'Professional', evidence: ['realestate', 'edu'] },
       { name: 'Canva', level: 'Advanced', evidence: ['realestate'] },
       { name: 'CapCut', level: 'Advanced', evidence: ['realestate'] },
+      { name: 'Presentation Design', level: 'Professional', evidence: ['realestate', 'kpmg', 'ai'] },
     ],
   },
 ]
@@ -840,7 +1058,6 @@ export const skills: { developing: Skill[] } = {
     { name: 'VS Code', level: 'Foundational', evidence: ['icstars'] },
     { name: 'Jira', level: 'Foundational', evidence: ['icstars'] },
     { name: 'Figma', level: 'Working knowledge', evidence: ['icstars'] },
-    { name: 'AI-assisted workflows', level: 'Developing', evidence: ['icstars'] },
   ],
 }
 
@@ -865,7 +1082,7 @@ export const process = [
 ]
 
 export const aiApproach =
-  'I use AI as a learning and problem-solving assistant — to explain unfamiliar concepts, brainstorm options and review drafts. Then I check the output against reliable sources and make the final call myself.'
+  'I use AI every day — to learn, brainstorm, write prompts, build an agent, and create video, images and presentations. Then I check the output against reliable sources and make the final call myself.'
 
 /* ───────────────────────── JOURNEY ───────────────────────── */
 
@@ -879,7 +1096,7 @@ export type Milestone = {
 
 export const journey: Milestone[] = [
   {
-    when: 'Age 16–17',
+    when: 'Age 16',
     title: 'Ukraine → Poland, on my own',
     text: 'Moved alone to Poland to pursue a university education in a new language — working toward tuition-free study and receiving an academic scholarship along the way.',
     kind: 'life',
@@ -907,6 +1124,13 @@ export const journey: Milestone[] = [
     place: 'Warsaw, Poland',
   },
   {
+    when: 'Jun 2020 – Oct 2021',
+    title: 'Getin Noble Bank — Customer Service Advisor',
+    text: 'Front-line banking support while completing my master’s studies.',
+    kind: 'work',
+    place: 'Poland',
+  },
+  {
     when: 'Before Dec 2021',
     title: 'QC/QA Engineer course',
     text: 'TOMMY Online University: manual website testing, bug reports and a final testing project.',
@@ -923,8 +1147,15 @@ export const journey: Milestone[] = [
   {
     when: '2024 · Age 26',
     title: 'A new start in the United States',
-    text: 'Moved to the U.S. and started over — real-estate coordination and marketing from October 2024.',
+    text: 'Moved to the U.S. and started over — a new country and a new industry.',
     kind: 'life',
+    place: 'Illinois, USA',
+  },
+  {
+    when: 'Oct 2024 – Apr 2026',
+    title: 'Real Estate Administration — Keller Williams / HomeSmart',
+    text: 'Administrative & Marketing Coordinator: documentation and coordination for 100+ transactions, deadlines for up to 7–8 agents, and the marketing for their listings.',
+    kind: 'work',
     place: 'Illinois, USA',
   },
   {
@@ -937,7 +1168,7 @@ export const journey: Milestone[] = [
   {
     when: 'Next',
     title: 'Where analysis, risk, quality and technology meet',
-    text: 'Looking for roles in IT risk & GRC, business / product analysis, or QA.',
+    text: 'Looking for roles in business analysis, AI & data solutions, IT audit & QA, or cybersecurity.',
     kind: 'work',
     place: 'Open to relocation',
   },
